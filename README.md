@@ -17,16 +17,23 @@ shop's. To draft it, the shop needs three things from Nora's blue
 notebook: the lease line about the deposit, the receipt date for the
 $300, and what the caretaker said the chair would cost.
 
+Day 2 in LABEL: Ruth signed the first letter and Mr Halloran rang the
+hall office. Nora misremembered a promised answer by Thursday; the
+shop corrected that gently — no Thursday promise, only a ready draft —
+and agreed to draft a second letter to the parish office, same lease,
+same $300 March deposit, still unsent until the treasurer signs.
+Score so far: 53 out of 100 (Day 1: 85, Day 2: 74), one day left.
+
 ## Run
 
 ```sh
 python3 main.py
 ```
 
-This validates the embedded entry (951 characters, within the
-1–1000 limit, with its Day 1 and progress markers present), writes it
-to `/output/entry.txt`, and prints the entry followed by its
-character count.
+This validates the embedded entry (997 characters, within the
+1–1000 limit, with its Day 1, Day 2 and progress markers present),
+writes it to `/output/entry.txt` when writable, and prints the entry
+followed by its character count.
 
 ## Files
 
