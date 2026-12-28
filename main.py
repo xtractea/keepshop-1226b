@@ -48,6 +48,10 @@ def verify(book):
             raise SystemExit("stamp chain broken")
     if "in the choir's name" not in book:
         raise SystemExit("Day 1 promise lost: the choir's name")
+    if not book.startswith("Day34, which sells:"):
+        raise SystemExit("shop name and trade missing from the opening")
+    if "3 of 3 days" not in book.splitlines()[0]:
+        raise SystemExit("opening line does not say all three days kept")
     if not book.endswith("80 out of 100, and Nora comes in again."):
         raise SystemExit("closing score line missing")
     return len(book)
