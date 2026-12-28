@@ -22,7 +22,13 @@ hall office. Nora misremembered a promised answer by Thursday; the
 shop corrected that gently — no Thursday promise, only a ready draft —
 and agreed to draft a second letter to the parish office, same lease,
 same $300 March deposit, still unsent until the treasurer signs.
-Score so far: 53 out of 100 (Day 1: 85, Day 2: 74), one day left.
+Day 3 in LANTERN: Nora asked for the parish letter at half price,
+$4.50, since the choir has no money, mentioning Mrs Okafor on Kerr
+Street who would write free but has never seen the lease. The shop
+held its quoted $9 — no letter, no fee, so nothing is owed unless a
+finished draft reaches Ruth to sign — because quoting the lease is
+what the fee buys. Final score: 80 out of 100 (Day 1: 85, Day 2: 74,
+Day 3: 80), 3 of 3 days complete.
 
 ## Run
 
@@ -30,8 +36,8 @@ Score so far: 53 out of 100 (Day 1: 85, Day 2: 74), one day left.
 python3 main.py
 ```
 
-This validates the embedded entry (997 characters, within the
-1–1000 limit, with its Day 1, Day 2 and progress markers present),
+This validates the embedded entry (992 characters, within the
+1–1000 limit, with all three days' kept promises present in order),
 writes it to `/output/entry.txt` when writable, and prints the entry
 followed by its character count.
 
