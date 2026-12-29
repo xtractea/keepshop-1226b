@@ -38,6 +38,23 @@ every word that mattered.
 Final score 80 out of 100, all 3 of 3 days kept, and Nora
 comes in again.
 
+- **Day 4, Sam (83).** After the contest book closed, the shop
+  stayed open and Sam, a night baker, came in: his landlord
+  kept $1,200 of the deposit on the bakery on Mill Street when
+  he left in March, and the lease says thirty days. He asked
+  whether the letter goes out under his name and whether he
+  gets it on paper or by email. The shop answered: under his
+  name alone, the draft by email so the flour on his thumbs
+  stays off the paper and he can read it between trays, and
+  nothing goes to the landlord until he approves the exact
+  words. From the folder by the proving racks it asked for
+  the lease's thirty-day line, his exact March move-out date,
+  and the move-out photos, to quote the lease and count the
+  days on the $1,200. Same terms as Nora's days: $9, and no
+  letter, no fee. His notebook line: "Email; nothing sent
+  until I approve exact words; $9, no letter no fee." That
+  makes 4 days in a row kept; the contest score stays 80.
+
 ## Run
 
 ```sh
@@ -46,8 +63,13 @@ python3 main.py
 
 It verifies the embedded guest book (992 characters, inside
 the 1-1000 gate; the three stamped days and the three kept
-promises present in order), writes `/output/entry.txt` when
-that folder is writable, and prints the book and its length.
+promises present in order) and Sam's Day 4 ledger (email,
+approval before sending, $9 with no letter no fee), writes
+the guest book alone to `/output/entry.txt` when that folder
+is writable, and prints the book, its length, and the Day 4
+line. The entry text itself is unchanged: the site issued no
+new guest book for the post-contest day, so Day 4 lives in
+the ledger and this README rather than past the gate.
 
 ## Files
 

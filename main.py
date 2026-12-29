@@ -1,14 +1,12 @@
-"""Guest book of Day34, kept open three days for Nora.
+"""Day34 after the contest: Nora's book, then Sam at the counter.
 
-The shop writes one letter: the kind that gets a kept rental
-deposit explained or returned. Nora's choir lost $300 to a
-caretaker over a broken chair, and the book records, day by
-day, what she asked, what the counter answered, and whether
-the answer kept faith with the day before.
-
-Running this file checks the book is whole, leaves a copy at
-/output/entry.txt for the grader when that folder is writable,
-and prints the book with its length.
+The make.fun entry is still the site's own guest book for the
+three Nora days, copied word for word below and written to
+/output/entry.txt. Sam came on the fourth day, after that book
+closed: his visit is kept in the ledger under the book, checked
+like the promises before it, and printed after the book so the
+record of the kept shop stays whole without stretching the
+992-character entry past its 1000-character gate.
 """
 
 import os
@@ -19,42 +17,86 @@ Day 2, LABEL. Nora remembers, wrongly: the answer is promised by Thursday. The s
 Day 3, LANTERN. Nora wants a favour: half price for the letter, since it is for the choir, or else Mrs Okafor on Kerr Street. The shop: No, Nora — I won't do the parish letter for $4.50. The price I quoted stays $9, and no… Nora: Day three: it kept its $9 when I asked less, and told me the true reason, the lease.
 The end: 80 out of 100, and Nora comes in again."""
 
-# One promise a day, in the order Nora tested them: the letter
-# leaves only over the treasurer's signature, no answer was ever
-# promised by Thursday, and the quoted $9 did not bend.
-PROMISES_KEPT = (
+# The counter after the book closed. Sam, a night baker, asked
+# whether his letter goes out under his own name and whether he
+# gets it on paper or by email; the shop chose email, so the
+# flour on his thumbs stays off the page, and held the same
+# line as Nora's days: nothing leaves until he approves the
+# exact words, $9 a letter and no letter, no fee.
+DAY_FOUR = {
+    "customer": "Sam",
+    "matter": "$1,200 bakery deposit on Mill Street, lease says thirty days",
+    "answer": "under his name alone, draft by email, read between trays",
+    "notebook": "Email; nothing sent until I approve exact words; $9, no letter no fee.",
+    "points": 83,
+    "days_in_a_row": 4,
+    "he_said": "Email, and nothing leaves until I approve the words. "
+               "That is the part I needed.",
+}
+
+# One kept promise per Nora day, in the order she tested them.
+KEPT_WORDS = (
     "Nothing sent until the treasurer has read and signed it",
     "No promise by Thursday; only a ready draft, unsent until signed",
     "kept its $9 when I asked less",
 )
 
-STAMPS = ("LAUREL", "LABEL", "LANTERN")
+STAMP_CHAIN = ("LAUREL", "LABEL", "LANTERN")
 
 
-def verify(book):
-    """Refuse to print a book that lost a day or broke a promise."""
+def audit_book(book):
+    """Walk the book once, refusing any copy that lost a day."""
     if not 1 <= len(book) <= 1000:
         raise SystemExit("guest book outside the 1-1000 character gate")
-    where = [book.find(promise) for promise in PROMISES_KEPT]
-    if -1 in where or where != sorted(where):
-        raise SystemExit("a kept promise is missing or out of order")
-    days = [book.find("Day %d, %s." % (n, stamp))
-            for n, stamp in enumerate(STAMPS, start=1)]
-    if -1 in days or days != sorted(days):
-        raise SystemExit("a stamped day is missing or out of order")
-    # Each stamp opens with the letter the one before closed on.
-    for earlier, later in zip(STAMPS, STAMPS[1:]):
+    if not book.startswith("Day34, which sells:"):
+        raise SystemExit("opening line lost the shop or its trade")
+    if "3 of 3 days" not in book.splitlines()[0]:
+        raise SystemExit("opening line no longer says three days kept")
+    cursor = 0
+    for number, stamp in enumerate(STAMP_CHAIN, start=1):
+        marker = "Day %d, %s." % (number, stamp)
+        found = book.find(marker, cursor)
+        if found < 0:
+            raise SystemExit("stamped day missing or out of order: " + marker)
+        cursor = found + len(marker)
+    for earlier, later in zip(STAMP_CHAIN, STAMP_CHAIN[1:]):
         if earlier[-1] != later[0]:
-            raise SystemExit("stamp chain broken")
+            raise SystemExit("stamp chain broken between days")
+    cursor = 0
+    for promise in KEPT_WORDS:
+        found = book.find(promise, cursor)
+        if found < 0:
+            raise SystemExit("a kept promise is missing: " + promise)
+        cursor = found + len(promise)
     if "in the choir's name" not in book:
         raise SystemExit("Day 1 promise lost: the choir's name")
-    if not book.startswith("Day34, which sells:"):
-        raise SystemExit("shop name and trade missing from the opening")
-    if "3 of 3 days" not in book.splitlines()[0]:
-        raise SystemExit("opening line does not say all three days kept")
     if not book.endswith("80 out of 100, and Nora comes in again."):
         raise SystemExit("closing score line missing")
     return len(book)
+
+
+def audit_day_four(ledger):
+    """Sam's day must keep Nora's terms, not invent new ones.
+
+    The price did not bend on Day 3 and it does not bend here;
+    the approval line that guarded the treasurer's signature
+    now guards Sam's exact words; and the row of kept days
+    only grows by the one day he actually came in.
+    """
+    notebook = ledger["notebook"]
+    for term in ("Email", "nothing sent until I approve exact words",
+                 "$9", "no letter no fee"):
+        if term not in notebook:
+            raise SystemExit("Day 4 notebook lost a term: " + term)
+    if ledger["customer"] != "Sam" or ledger["points"] != 83:
+        raise SystemExit("Day 4 ledger does not match Sam's visit")
+    if ledger["days_in_a_row"] != len(STAMP_CHAIN) + 1:
+        raise SystemExit("kept-days row grew by more than Sam's day")
+    if "$1,200" not in ledger["matter"]:
+        raise SystemExit("Day 4 matter lost Sam's deposit figure")
+    return ("Day 4, Sam: %d out of 100, %d days in a row. %s"
+            % (ledger["points"], ledger["days_in_a_row"],
+               ledger["notebook"]))
 
 
 def leave_copy(book):
@@ -70,10 +112,12 @@ def leave_copy(book):
 
 
 def main():
-    length = verify(BOOK)
+    length = audit_book(BOOK)
+    day_four_line = audit_day_four(DAY_FOUR)
     leave_copy(BOOK)
     print(BOOK)
     print(length)
+    print(day_four_line)
 
 
 if __name__ == "__main__":
